@@ -36,6 +36,9 @@ struct SoundPackTests {
                            url: "https://github.com/o/r/pull/1")
         }
         #expect(requests.count == NotificationEvent.allCases.count)
+        // Packs other than Peon get plain titles, not Peon's voice lines.
+        #expect(requests.map(\.content.title) == ["PR opened", "PR merged", "New commit", "Issue opened", "New comment",
+                                                  "Ready to merge", "CI failed", "Changes requested", "Your review was requested"])
         let nativeNames = ["other-Hello.wav", "other-Done.wav", "other-Hello.wav", "other-Done.wav", "other-Hello.wav", "other-Done.wav", "other-Hello.wav", "other-Done.wav", "other-Hello.wav"]
         for (request, name) in zip(requests, nativeNames) {
             let sound = try #require(request.content.sound)
