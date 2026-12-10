@@ -101,7 +101,7 @@ struct SoundPackTests {
     @Test func osrsRoutesEveryEventToItsOwnClip() throws {
         let osrs = SoundPackRegistry.bundled.pack(id: "osrs")
         #expect(osrs.id == "osrs")
-        #expect(osrs.name == "Old School RuneScape")
+        #expect(osrs.name == "OSRS")
         let expected: [NotificationEvent: String] = [
             .opened: "Teleport.wav", .reviewRequested: "SlayerBell.wav", .committed: "HighAlchemy.wav",
             .commented: "WhipSpecial.wav", .changesRequested: "BlockTeleport.wav", .ciFailed: "YouAreDead.wav",

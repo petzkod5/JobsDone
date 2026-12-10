@@ -79,9 +79,9 @@ MainActor.assumeIsolated {
         require(delegate.preferences.soundPack.id == "stronghold", "Stronghold selection persists")
         let preview = delegate.menu.items.first { $0.title == "Test Notifications" }?.submenu
         require(preview?.items.contains { $0.title == "Opened PR — “Greetings, sire”" } == true, "opened PR preview names the Scribe greeting")
-        pack.selectItem(withTitle: "Old School RuneScape")
+        pack.selectItem(withTitle: "OSRS")
         app.sendAction(pack.action!, to: pack.target, from: pack)
-        require(delegate.preferences.soundPack.id == "osrs", "Old School RuneScape selection persists")
+        require(delegate.preferences.soundPack.id == "osrs", "OSRS selection persists")
         let osrsPreview = delegate.menu.items.first { $0.title == "Test Notifications" }?.submenu
         require(osrsPreview?.items.contains { $0.title == "Merged PR — Quest Complete" } == true, "merged PR preview names Quest Complete")
         pack.selectItem(withTitle: "Peon")

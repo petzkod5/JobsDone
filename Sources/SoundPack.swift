@@ -72,7 +72,7 @@ struct SoundPackRegistry {
                           .mergeReady: "Excellent.wav", .committed: "ItsARout.wav",
                           .commented: "ConstructingSiegeEquipment.wav", .issueOpened: "OnceMoreUntoTheBreach.wav",
                           .reviewRequested: "FeelThePower.wav"])
-        let osrs = SoundPack(id: "osrs", name: "Old School RuneScape", directory: Bundle.main.bundleURL
+        let osrs = SoundPack(id: "osrs", name: "OSRS", directory: Bundle.main.bundleURL
             .appendingPathComponent("Contents/Resources/SoundPacks/osrs", isDirectory: true),
             sounds: ["Teleport.wav", "SlayerBell.wav", "HighAlchemy.wav", "WhipSpecial.wav", "BlockTeleport.wav",
                      "YouAreDead.wav", "UniqueDrop.wav", "QuestComplete.wav", "TownCrierBell.wav"],
