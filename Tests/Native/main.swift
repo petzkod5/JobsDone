@@ -103,6 +103,14 @@ MainActor.assumeIsolated {
             .ciFailed: "You Are Dead!", .changesRequested: "Teleport blocked"])
         let osrsPreview = delegate.menu.items.first { $0.title == "Test Notifications" }?.submenu
         require(osrsPreview?.items.contains { $0.title == "Merged PR — Quest Complete" } == true, "merged PR preview names Quest Complete")
+        pack.selectItem(withTitle: "XQC")
+        app.sendAction(pack.action!, to: pack.target, from: pack)
+        require(delegate.preferences.soundPack.id == "xqc", "XQC selection persists")
+        checkEventDetails([.opened: "Just swarm it", .merged: "We feel aura", .reviewRequested: "That’s your job",
+            .mergeReady: "Don’t use your brain, use AI", .committed: "Slop prompts", .commented: "Say boop",
+            .issueOpened: "I want you to hallucinate", .ciFailed: "Fire yourself", .changesRequested: "No, not you!"])
+        let xqcPreview = delegate.menu.items.first { $0.title == "Test Notifications" }?.submenu
+        require(xqcPreview?.items.contains { $0.title == "Merged PR — “We feel aura”" } == true, "merged PR preview names XQC cue")
         pack.selectItem(withTitle: "Peon")
         app.sendAction(pack.action!, to: pack.target, from: pack)
         checkEventDetails(peonCues)

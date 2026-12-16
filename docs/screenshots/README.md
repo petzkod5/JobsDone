@@ -10,3 +10,5 @@ Native macOS banner pixels, physical speaker playback, and an actual VoiceOver s
 `comment-toast-view.png` and `comment-settings-view.png` are native NSView renders
 from the isolated app harness on macOS 26.6.2, using fixture PR data. They show
 the comment toast and settings toggle. Compositor capture was unavailable.
+
+`xqc-settings.png` shows the XQC selection and all nine cue descriptions in the isolated app on macOS 26.6.2. It is a native Settings view render.

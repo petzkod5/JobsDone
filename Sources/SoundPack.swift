@@ -97,6 +97,18 @@ struct SoundPackRegistry {
                           .changesRequested: "BlockTeleport.wav", .ciFailed: "YouAreDead.wav",
                           .mergeReady: "UniqueDrop.wav", .merged: "QuestComplete.wav",
                           .issueOpened: "TownCrierBell.wav"])
-        return SoundPackRegistry(packs: [peon, stronghold, osrs], defaultID: peon.id)
+        let xqc = SoundPack(id: "xqc", name: "XQC", directory: Bundle.main.bundleURL
+            .appendingPathComponent("Contents/Resources/SoundPacks/xqc", isDirectory: true),
+            soundLabels: ["JustSwarmIt.wav": "“Just swarm it”", "ThatsYourJob.wav": "“That’s your job”",
+                          "SlopPrompts.wav": "“Slop prompts”", "SayBoop.wav": "“Say boop”",
+                          "NoNotYou.wav": "“No, not you!”", "FireYourself.wav": "“Fire yourself”",
+                          "UseAI.wav": "“Don’t use your brain, use AI”", "WeFeelAura.wav": "“We feel aura”",
+                          "Hallucinate.wav": "“I want you to hallucinate”", "GarbageEnjoyer.wav": "“I’m a garbage enjoyer”"],
+            eventSounds: [.opened: "JustSwarmIt.wav", .reviewRequested: "ThatsYourJob.wav",
+                          .committed: "SlopPrompts.wav", .commented: "SayBoop.wav",
+                          .changesRequested: "NoNotYou.wav", .ciFailed: "FireYourself.wav",
+                          .mergeReady: "UseAI.wav", .merged: "WeFeelAura.wav",
+                          .issueOpened: "Hallucinate.wav"])
+        return SoundPackRegistry(packs: [peon, stronghold, osrs, xqc], defaultID: peon.id)
     }()
 }

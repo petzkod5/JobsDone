@@ -124,6 +124,28 @@ struct SoundPackTests {
         #expect(Set(bundled) == Set(osrs.sounds))
     }
 
+    @Test func xqcRoutesEveryEventAndIncludesTenShortClips() throws {
+        let pack = SoundPackRegistry.bundled.pack(id: "xqc")
+        #expect(pack.id == "xqc")
+        #expect(pack.name == "XQC")
+        let expected: [NotificationEvent: String] = [
+            .opened: "JustSwarmIt.wav", .merged: "WeFeelAura.wav", .reviewRequested: "ThatsYourJob.wav",
+            .committed: "SlopPrompts.wav", .commented: "SayBoop.wav", .issueOpened: "Hallucinate.wav",
+            .mergeReady: "UseAI.wav", .ciFailed: "FireYourself.wav", .changesRequested: "NoNotYou.wav"]
+        #expect(Set(expected.keys) == Set(NotificationEvent.allCases))
+        for (event, name) in expected {
+            #expect(pack.fileURL(for: event).path.hasSuffix("/SoundPacks/xqc/" + name))
+            #expect(pack.notificationSoundName(for: event) == "xqc-" + name)
+        }
+        let folder = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+            .appendingPathComponent("Resources/SoundPacks/xqc")
+        #expect(Set(pack.sounds) == Set(expected.values).union(["GarbageEnjoyer.wav"]))
+        for name in pack.sounds {
+            let clip = try #require(NSSound(contentsOf: folder.appendingPathComponent(name), byReference: false))
+            #expect(clip.duration > 0 && clip.duration < 1.5)
+        }
+    }
+
     @Test func bundledFilesArePlayableAndShort() throws {
         let folder = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
             .appendingPathComponent("Resources/SoundPacks/peon")

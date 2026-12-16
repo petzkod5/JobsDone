@@ -29,6 +29,20 @@ Direct review requests play “Feel the power” in Stronghold and “Ready to w
 
 The OSRS pack (`osrs`) plays `Teleport.wav` for opened PRs, `SlayerBell.wav` for review requests, `HighAlchemy.wav` for commits by other authors, `WhipSpecial.wav` for comments, `BlockTeleport.wav` for requested changes, `YouAreDead.wav` for CI failures, `UniqueDrop.wav` for ready-to-merge PRs, `QuestComplete.wav` for merges, and `TownCrierBell.wav` for new issues. Its notification titles are plain event names, such as “PR opened”.
 
+The XQC pack (`xqc`) includes ten quotes under 1.5 seconds each. Nine play for alerts. The pack also includes `GarbageEnjoyer.wav` (“I’m a garbage enjoyer”) as an unassigned clip.
+
+| Event | XQC cue |
+| --- | --- |
+| PR opened | Just swarm it |
+| PR ready to merge | Don’t use your brain, use AI |
+| CI failed | Fire yourself |
+| Your review requested | That’s your job |
+| Changes requested | No, not you! |
+| PR merged | We feel aura |
+| Other-author commit | Slop prompts |
+| Issue opened | I want you to hallucinate |
+| Comment by another author | Say boop |
+
 The mapping supplies defaults in code; per-event sound selection in Settings
 is future work. The Settings
 **Sound pack** menu lists each registered pack by name. Peon is the default.

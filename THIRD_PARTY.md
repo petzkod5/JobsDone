@@ -62,3 +62,10 @@ The clips in `Resources/SoundPacks/osrs/` are *Old School RuneScape* sound effec
 | `UniqueDrop.wav` | [Unique drop sound effect.ogg](https://oldschool.runescape.wiki/w/File:Unique_drop_sound_effect.ogg) | `d6d9998faf240007c49d22793b3cc618524986373360a4eaed0f93c84627a023` |
 | `QuestComplete.wav` | [Quest Complete 1.ogg](https://oldschool.runescape.wiki/w/File:Quest_Complete_1.ogg) | `063868c43690ce3b4bd449a5d292c72054ac0f9deda87d8d7a51601143389f3d` |
 | `TownCrierBell.wav` | [Town Crier bell ringing.wav](https://oldschool.runescape.wiki/w/File:Town_Crier_bell_ringing.wav) | `badbc5361c3f2c328e366588ea25fcf46d8d1b3301367f6a9426e3d0d64cff6b` |
+
+## XQC
+
+The ten clips in `Resources/SoundPacks/xqc/` are excerpts of xQc speaking on stream. They were trimmed, volume-matched, faded at the edges, and exported as 48 kHz mono, 16-bit PCM WAV files. `UseAI.wav` was sped up by 18.4% with pitch preserved. The project claims no ownership of the original recordings.
+
+- [Stream highlights](https://www.youtube.com/watch?v=uhTWiVkNMpY) contain [GarbageEnjoyer and UseAI](https://www.youtube.com/watch?v=uhTWiVkNMpY&t=5s), [WeFeelAura](https://www.youtube.com/watch?v=uhTWiVkNMpY&t=358s), [ThatsYourJob and SlopPrompts](https://www.youtube.com/watch?v=uhTWiVkNMpY&t=540s), [FireYourself and NoNotYou](https://www.youtube.com/watch?v=uhTWiVkNMpY&t=581s), and [SayBoop](https://www.youtube.com/watch?v=uhTWiVkNMpY&t=799s).
+- [Hallucinate](https://www.youtube.com/watch?v=70QWf607Aig&t=33s) and [JustSwarmIt](https://www.youtube.com/shorts/Z4U6uRPR6Hk) come from separate clips.

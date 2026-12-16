@@ -47,6 +47,8 @@ In **Settings… → Sound pack**, choose **Stronghold** to hear the Scribe’s 
 
 Choose **OSRS** for Old School RuneScape sound effects: a teleport when you open a PR, the Slayer bell when your review is requested, High Level Alchemy for commits by other authors, an Abyssal whip special attack for comments, a blocked teleport for requested changes, “You Are Dead!” when CI fails, the unique drop chime when a PR is ready to merge, Quest Complete when it merges, and the Town Crier’s bell for new issues.
 
+Choose **XQC** for short clips from xQc’s streams. Opening a PR plays “Just swarm it,” a review request plays “That’s your job,” and a CI failure plays “Fire yourself.” Use **Test Notifications** in the menu bar to try each alert.
+
 ## Choose a notification style
 
 Open **Settings…** and choose **Notification style**:
