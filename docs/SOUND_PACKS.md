@@ -29,6 +29,22 @@ Direct review requests play “Feel the power” in Stronghold and “Ready to w
 
 The OSRS pack (`osrs`) plays `Teleport.wav` for opened PRs, `SlayerBell.wav` for review requests, `HighAlchemy.wav` for commits by other authors, `WhipSpecial.wav` for comments, `BlockTeleport.wav` for requested changes, `YouAreDead.wav` for CI failures, `UniqueDrop.wav` for ready-to-merge PRs, `QuestComplete.wav` for merges, and `TownCrierBell.wav` for new issues. Its notification titles are plain event names, such as “PR opened”.
 
+**XQC** (`xqc`) and **XQC Explicit** (`xqc-explicit`) use clips under 1.5 seconds. Only XQC Explicit includes profanity. Both packs use the same `FireYourself.wav` from XQC for CI failures.
+
+| Event | XQC | XQC Explicit |
+| --- | --- | --- |
+| PR opened | Just swarm it | Fucking do the code thing! |
+| PR ready to merge | Whatever, just send it | Fuck it, send it! |
+| CI failed | Fire yourself | Fire yourself |
+| Your review requested | That’s your job | Execute the code! |
+| Changes requested | This better be fixed | Don’t do that shit. |
+| PR merged | Okay, it works. Let’s go! | Fuck it, send it to the moon! |
+| Other-author commit | Keep swarming it | Fucking melt tokens! |
+| Issue opened | We have a problem! | My shit blew up. |
+| Comment by another author | You’re still yapping | Slop prompts! |
+
+XQC includes `GarbageEnjoyer.wav` as a spare. XQC Explicit includes six spares, `ThisShit.wav`, `SomeBullshit.wav`, `NoFuckThat.wav`, `Hard.wav`, `NoShit.wav`, and `DontGive.wav`. These clips have no assigned event.
+
 The mapping supplies defaults in code; per-event sound selection in Settings
 is future work. The Settings
 **Sound pack** menu lists each registered pack by name. Peon is the default.

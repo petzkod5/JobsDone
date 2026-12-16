@@ -97,6 +97,32 @@ struct SoundPackRegistry {
                           .changesRequested: "BlockTeleport.wav", .ciFailed: "YouAreDead.wav",
                           .mergeReady: "UniqueDrop.wav", .merged: "QuestComplete.wav",
                           .issueOpened: "TownCrierBell.wav"])
-        return SoundPackRegistry(packs: [peon, stronghold, osrs], defaultID: peon.id)
+        let xqc = SoundPack(id: "xqc", name: "XQC", directory: Bundle.main.bundleURL
+            .appendingPathComponent("Contents/Resources/SoundPacks/xqc", isDirectory: true),
+            soundLabels: ["JustSwarmIt.wav": "“Just swarm it”", "ThatsYourJob.wav": "“That’s your job”",
+                          "KeepSwarming.wav": "“Keep swarming it”", "StillYapping.wav": "“You’re still yapping”",
+                          "BetterBeFixed.wav": "“This better be fixed”", "FireYourself.wav": "“Fire yourself”",
+                          "JustSendIt.wav": "“Whatever, just send it”", "ItWorks.wav": "“Okay, it works. Let’s go!”",
+                          "WeHaveAProblem.wav": "“We have a problem!”", "GarbageEnjoyer.wav": "“I’m a garbage enjoyer”"],
+            eventSounds: [.opened: "JustSwarmIt.wav", .reviewRequested: "ThatsYourJob.wav",
+                          .committed: "KeepSwarming.wav", .commented: "StillYapping.wav",
+                          .changesRequested: "BetterBeFixed.wav", .ciFailed: "FireYourself.wav",
+                          .mergeReady: "JustSendIt.wav", .merged: "ItWorks.wav",
+                          .issueOpened: "WeHaveAProblem.wav"])
+        let xqcExplicit = SoundPack(id: "xqc-explicit", name: "XQC Explicit", directory: Bundle.main.bundleURL
+            .appendingPathComponent("Contents/Resources/SoundPacks/xqc-explicit", isDirectory: true),
+            soundLabels: ["CodeThing.wav": "“Fucking do the code thing!”", "ExecuteCode.wav": "“Execute the code!”",
+                          "MeltTokens.wav": "“Fucking melt tokens!”", "SlopPrompts.wav": "“Slop prompts!”",
+                          "DontDoThat.wav": "“Don’t do that shit”", "BlewUp.wav": "“My shit blew up”",
+                          "SendIt.wav": "“Fuck it, send it!”", "Moon.wav": "“Fuck it, send it to the moon!”",
+                          "ThisShit.wav": "“Fuck this shit!”", "SomeBullshit.wav": "“Some bullshit”",
+                          "NoFuckThat.wav": "“No, fuck that”", "Hard.wav": "“That shit’s hard, pal”",
+                          "NoShit.wav": "“No shit, it’s easy”", "DontGive.wav": "“I don’t give a shit”"],
+            eventSounds: [.opened: "CodeThing.wav", .reviewRequested: "ExecuteCode.wav",
+                          .committed: "MeltTokens.wav", .commented: "SlopPrompts.wav",
+                          .changesRequested: "DontDoThat.wav", .issueOpened: "BlewUp.wav",
+                          .mergeReady: "SendIt.wav", .merged: "Moon.wav"],
+            fallback: xqc)
+        return SoundPackRegistry(packs: [peon, stronghold, osrs, xqc, xqcExplicit], defaultID: peon.id)
     }()
 }

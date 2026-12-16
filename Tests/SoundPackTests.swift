@@ -1,4 +1,5 @@
 import AppKit
+import AVFoundation
 import Foundation
 @testable import JobsDone
 import Testing
@@ -122,6 +123,64 @@ struct SoundPackTests {
         }
         let bundled = try FileManager.default.contentsOfDirectory(atPath: folder.path).filter { $0.hasSuffix(".wav") }
         #expect(Set(bundled) == Set(osrs.sounds))
+    }
+
+    @Test func xqcRoutesEveryEventAndIncludesTenClips() {
+        let pack = SoundPackRegistry.bundled.pack(id: "xqc")
+        #expect(pack.id == "xqc")
+        #expect(pack.name == "XQC")
+        let expected: [NotificationEvent: String] = [
+            .opened: "JustSwarmIt.wav", .merged: "ItWorks.wav", .reviewRequested: "ThatsYourJob.wav",
+            .committed: "KeepSwarming.wav", .commented: "StillYapping.wav", .issueOpened: "WeHaveAProblem.wav",
+            .mergeReady: "JustSendIt.wav", .ciFailed: "FireYourself.wav", .changesRequested: "BetterBeFixed.wav"]
+        #expect(Set(expected.keys) == Set(NotificationEvent.allCases))
+        for (event, name) in expected {
+            #expect(pack.fileURL(for: event).path.hasSuffix("/SoundPacks/xqc/" + name))
+            #expect(pack.notificationSoundName(for: event) == "xqc-" + name)
+        }
+        #expect(Set(pack.sounds) == Set(expected.values).union(["GarbageEnjoyer.wav"]))
+    }
+
+    @Test func xqcExplicitUsesItsOwnClipsAndSharesOnlyFireYourself() {
+        let pack = SoundPackRegistry.bundled.pack(id: "xqc-explicit")
+        #expect(pack.id == "xqc-explicit")
+        #expect(pack.name == "XQC Explicit")
+        let expected: [NotificationEvent: String] = [
+            .opened: "CodeThing.wav", .merged: "Moon.wav", .reviewRequested: "ExecuteCode.wav",
+            .committed: "MeltTokens.wav", .commented: "SlopPrompts.wav", .issueOpened: "BlewUp.wav",
+            .mergeReady: "SendIt.wav", .ciFailed: "FireYourself.wav", .changesRequested: "DontDoThat.wav"]
+        #expect(Set(expected.keys) == Set(NotificationEvent.allCases))
+        for (event, name) in expected {
+            let id = event == .ciFailed ? "xqc" : "xqc-explicit"
+            #expect(pack.fileURL(for: event).path.hasSuffix("/SoundPacks/\(id)/\(name)"))
+            #expect(pack.notificationSoundName(for: event) == "\(id)-\(name)")
+        }
+        let extras = ["ThisShit.wav", "SomeBullshit.wav", "NoFuckThat.wav", "Hard.wav", "NoShit.wav", "DontGive.wav"]
+        #expect(Set(pack.sounds) == Set(expected.values).subtracting(["FireYourself.wav"]).union(extras))
+    }
+
+    @Test(arguments: ["xqc", "xqc-explicit"])
+    func xqcClipsAreShortAndFadeOutBeforePlaybackEnds(id: String) throws {
+        let folder = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+            .appendingPathComponent("Resources/SoundPacks/\(id)")
+        let pack = SoundPackRegistry.bundled.pack(id: id)
+        let bundled = try FileManager.default.contentsOfDirectory(atPath: folder.path).filter { $0.hasSuffix(".wav") }
+        #expect(Set(bundled) == Set(pack.sounds))
+        for name in pack.sounds {
+            let clip = try #require(NSSound(contentsOf: folder.appendingPathComponent(name), byReference: false))
+            #expect(clip.duration > 0 && clip.duration < 1.5)
+            let file = try AVAudioFile(forReading: folder.appendingPathComponent(name))
+            let format = file.processingFormat
+            let frames = AVAudioFrameCount(format.sampleRate * 0.08)
+            try #require(file.length >= AVAudioFramePosition(frames))
+            let tail = try #require(AVAudioPCMBuffer(pcmFormat: format, frameCapacity: frames))
+            file.framePosition = file.length - AVAudioFramePosition(frames)
+            try file.read(into: tail)
+            #expect(tail.frameLength == frames)
+            let samples = try #require(tail.floatChannelData)
+            let channel = UnsafeBufferPointer(start: samples[0], count: Int(tail.frameLength))
+            #expect(channel.allSatisfy { abs($0) < 0.002 }, "Expected a quiet final 80 ms in \(name)")
+        }
     }
 
     @Test func bundledFilesArePlayableAndShort() throws {

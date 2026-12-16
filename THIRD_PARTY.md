@@ -62,3 +62,18 @@ The clips in `Resources/SoundPacks/osrs/` are *Old School RuneScape* sound effec
 | `UniqueDrop.wav` | [Unique drop sound effect.ogg](https://oldschool.runescape.wiki/w/File:Unique_drop_sound_effect.ogg) | `d6d9998faf240007c49d22793b3cc618524986373360a4eaed0f93c84627a023` |
 | `QuestComplete.wav` | [Quest Complete 1.ogg](https://oldschool.runescape.wiki/w/File:Quest_Complete_1.ogg) | `063868c43690ce3b4bd449a5d292c72054ac0f9deda87d8d7a51601143389f3d` |
 | `TownCrierBell.wav` | [Town Crier bell ringing.wav](https://oldschool.runescape.wiki/w/File:Town_Crier_bell_ringing.wav) | `badbc5361c3f2c328e366588ea25fcf46d8d1b3301367f6a9426e3d0d64cff6b` |
+
+## XQC and XQC Explicit
+
+The ten clips in `Resources/SoundPacks/xqc/` and fourteen in `Resources/SoundPacks/xqc-explicit/` come from xQc’s AI coding streams. The edits reduce background noise, match voice levels, and give the final syllables room to fade. A soft room effect helps the voice trail off naturally. The files are 48 kHz mono, 16-bit PCM WAVs. The project claims no ownership of the original recordings.
+
+- [JustSwarmIt and KeepSwarming](https://www.youtube.com/shorts/Z4U6uRPR6Hk) come from the same prompt.
+- [WeHaveAProblem](https://www.youtube.com/watch?v=6PB11HC_pzA&t=1272s) and [JustSendIt](https://www.youtube.com/watch?v=xn62VNS-IsM&t=881s) come from separate coding sessions.
+- The [stream highlights](https://www.youtube.com/watch?v=uhTWiVkNMpY) include [GarbageEnjoyer](https://www.youtube.com/watch?v=uhTWiVkNMpY&t=5s), [ThatsYourJob](https://www.youtube.com/watch?v=uhTWiVkNMpY&t=540s), [FireYourself](https://www.youtube.com/watch?v=uhTWiVkNMpY&t=581s), [StillYapping](https://www.youtube.com/watch?v=uhTWiVkNMpY&t=739s), [BetterBeFixed](https://www.youtube.com/watch?v=uhTWiVkNMpY&t=746s), and [ItWorks](https://www.youtube.com/watch?v=uhTWiVkNMpY&t=895s).
+
+XQC Explicit shares `FireYourself.wav` with XQC. [ExecuteCode and SlopPrompts](https://www.youtube.com/watch?v=uhTWiVkNMpY&t=539s) come from the same exchange as ThatsYourJob. BlewUp and MeltTokens use faster playback with the original pitch to fit the alert length.
+
+- [CodeThing](https://www.youtube.com/watch?v=uhTWiVkNMpY&t=556s), [MeltTokens](https://www.youtube.com/watch?v=uhTWiVkNMpY&t=54s), [ThisShit](https://www.youtube.com/watch?v=uhTWiVkNMpY&t=649s), [SomeBullshit](https://www.youtube.com/watch?v=uhTWiVkNMpY&t=731s), [NoFuckThat](https://www.youtube.com/watch?v=uhTWiVkNMpY&t=494s), [NoShit](https://www.youtube.com/watch?v=uhTWiVkNMpY&t=901s), [DontGive](https://www.youtube.com/watch?v=uhTWiVkNMpY&t=52s)
+- [BlewUp](https://www.youtube.com/watch?v=6PB11HC_pzA&t=152s), [DontDoThat](https://www.youtube.com/watch?v=6PB11HC_pzA&t=1453s)
+- [SendIt](https://www.youtube.com/watch?v=xn62VNS-IsM&t=2033s)
+- [Hard](https://www.youtube.com/watch?v=70QWf607Aig&t=2760s), [Moon](https://www.youtube.com/watch?v=70QWf607Aig&t=1274s)
