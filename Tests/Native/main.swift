@@ -111,6 +111,14 @@ MainActor.assumeIsolated {
             .issueOpened: "We have a problem!", .ciFailed: "Fire yourself", .changesRequested: "This better be fixed"])
         let xqcPreview = delegate.menu.items.first { $0.title == "Test Notifications" }?.submenu
         require(xqcPreview?.items.contains { $0.title == "Merged PR — “Okay, it works. Let’s go!”" } == true, "merged PR preview names XQC cue")
+        pack.selectItem(withTitle: "XQC Explicit")
+        app.sendAction(pack.action!, to: pack.target, from: pack)
+        require(delegate.preferences.soundPack.id == "xqc-explicit", "XQC Explicit selection persists independently")
+        checkEventDetails([.opened: "Fucking do the code thing!", .merged: "Fuck it, send it to the moon!", .reviewRequested: "Execute the code!",
+            .mergeReady: "Fuck it, send it!", .committed: "Fucking melt tokens!", .commented: "Slop prompts!",
+            .issueOpened: "My shit blew up", .ciFailed: "Fire yourself", .changesRequested: "Don’t do that shit"])
+        let explicitPreview = delegate.menu.items.first { $0.title == "Test Notifications" }?.submenu
+        require(explicitPreview?.items.contains { $0.title == "Merged PR — “Fuck it, send it to the moon!”" } == true, "preview names the explicit cue")
         pack.selectItem(withTitle: "Peon")
         app.sendAction(pack.action!, to: pack.target, from: pack)
         checkEventDetails(peonCues)

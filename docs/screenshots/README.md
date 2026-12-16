@@ -11,4 +11,4 @@ Native macOS banner pixels, physical speaker playback, and an actual VoiceOver s
 from the isolated app harness on macOS 26.6.2, using fixture PR data. They show
 the comment toast and settings toggle. Compositor capture was unavailable.
 
-`xqc-settings.png` shows the XQC selection and all nine cue descriptions in the isolated app on macOS 26.6.2. It is a native Settings view render.
+`xqc-settings.png` and `xqc-explicit-settings.png` show the nine alert descriptions for XQC and XQC Explicit. Both are native Settings view renders from the isolated app on macOS 26.6.2.

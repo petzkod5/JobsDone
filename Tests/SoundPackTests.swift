@@ -125,7 +125,7 @@ struct SoundPackTests {
         #expect(Set(bundled) == Set(osrs.sounds))
     }
 
-    @Test func xqcRoutesEveryEventAndIncludesTenShortClips() throws {
+    @Test func xqcRoutesEveryEventAndIncludesTenClips() {
         let pack = SoundPackRegistry.bundled.pack(id: "xqc")
         #expect(pack.id == "xqc")
         #expect(pack.name == "XQC")
@@ -138,19 +138,37 @@ struct SoundPackTests {
             #expect(pack.fileURL(for: event).path.hasSuffix("/SoundPacks/xqc/" + name))
             #expect(pack.notificationSoundName(for: event) == "xqc-" + name)
         }
-        let folder = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
-            .appendingPathComponent("Resources/SoundPacks/xqc")
         #expect(Set(pack.sounds) == Set(expected.values).union(["GarbageEnjoyer.wav"]))
+    }
+
+    @Test func xqcExplicitUsesItsOwnClipsAndSharesOnlyFireYourself() {
+        let pack = SoundPackRegistry.bundled.pack(id: "xqc-explicit")
+        #expect(pack.id == "xqc-explicit")
+        #expect(pack.name == "XQC Explicit")
+        let expected: [NotificationEvent: String] = [
+            .opened: "CodeThing.wav", .merged: "Moon.wav", .reviewRequested: "ExecuteCode.wav",
+            .committed: "MeltTokens.wav", .commented: "SlopPrompts.wav", .issueOpened: "BlewUp.wav",
+            .mergeReady: "SendIt.wav", .ciFailed: "FireYourself.wav", .changesRequested: "DontDoThat.wav"]
+        #expect(Set(expected.keys) == Set(NotificationEvent.allCases))
+        for (event, name) in expected {
+            let id = event == .ciFailed ? "xqc" : "xqc-explicit"
+            #expect(pack.fileURL(for: event).path.hasSuffix("/SoundPacks/\(id)/\(name)"))
+            #expect(pack.notificationSoundName(for: event) == "\(id)-\(name)")
+        }
+        let extras = ["ThisShit.wav", "SomeBullshit.wav", "NoFuckThat.wav", "Hard.wav", "NoShit.wav", "DontGive.wav"]
+        #expect(Set(pack.sounds) == Set(expected.values).subtracting(["FireYourself.wav"]).union(extras))
+    }
+
+    @Test(arguments: ["xqc", "xqc-explicit"])
+    func xqcClipsAreShortAndFadeOutBeforePlaybackEnds(id: String) throws {
+        let folder = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+            .appendingPathComponent("Resources/SoundPacks/\(id)")
+        let pack = SoundPackRegistry.bundled.pack(id: id)
+        let bundled = try FileManager.default.contentsOfDirectory(atPath: folder.path).filter { $0.hasSuffix(".wav") }
+        #expect(Set(bundled) == Set(pack.sounds))
         for name in pack.sounds {
             let clip = try #require(NSSound(contentsOf: folder.appendingPathComponent(name), byReference: false))
             #expect(clip.duration > 0 && clip.duration < 1.5)
-        }
-    }
-
-    @Test func xqcClipsFadeOutBeforePlaybackEnds() throws {
-        let folder = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
-            .appendingPathComponent("Resources/SoundPacks/xqc")
-        for name in SoundPackRegistry.bundled.pack(id: "xqc").sounds {
             let file = try AVAudioFile(forReading: folder.appendingPathComponent(name))
             let format = file.processingFormat
             let frames = AVAudioFrameCount(format.sampleRate * 0.08)
