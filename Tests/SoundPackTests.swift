@@ -1,4 +1,5 @@
 import AppKit
+import AVFoundation
 import Foundation
 @testable import JobsDone
 import Testing
@@ -143,6 +144,24 @@ struct SoundPackTests {
         for name in pack.sounds {
             let clip = try #require(NSSound(contentsOf: folder.appendingPathComponent(name), byReference: false))
             #expect(clip.duration > 0 && clip.duration < 1.5)
+        }
+    }
+
+    @Test func xqcClipsFadeOutBeforePlaybackEnds() throws {
+        let folder = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+            .appendingPathComponent("Resources/SoundPacks/xqc")
+        for name in SoundPackRegistry.bundled.pack(id: "xqc").sounds {
+            let file = try AVAudioFile(forReading: folder.appendingPathComponent(name))
+            let format = file.processingFormat
+            let frames = AVAudioFrameCount(format.sampleRate * 0.08)
+            try #require(file.length >= AVAudioFramePosition(frames))
+            let tail = try #require(AVAudioPCMBuffer(pcmFormat: format, frameCapacity: frames))
+            file.framePosition = file.length - AVAudioFramePosition(frames)
+            try file.read(into: tail)
+            #expect(tail.frameLength == frames)
+            let samples = try #require(tail.floatChannelData)
+            let channel = UnsafeBufferPointer(start: samples[0], count: Int(tail.frameLength))
+            #expect(channel.allSatisfy { abs($0) < 0.002 }, "Expected a quiet final 80 ms in \(name)")
         }
     }
 

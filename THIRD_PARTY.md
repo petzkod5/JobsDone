@@ -65,7 +65,7 @@ The clips in `Resources/SoundPacks/osrs/` are *Old School RuneScape* sound effec
 
 ## XQC
 
-The ten clips in `Resources/SoundPacks/xqc/` come from xQc’s AI coding streams. Each excerpt keeps its original speed, with matched volume and short fades at both ends. The files are 48 kHz mono, 16-bit PCM WAVs. The project claims no ownership of the original recordings.
+The ten clips in `Resources/SoundPacks/xqc/` come from xQc’s AI coding streams. The edits reduce background noise, match voice levels, and give the final syllables room to fade. Each clip ends with a short synthesized tone and a soft room effect. The files are 48 kHz mono, 16-bit PCM WAVs. The project claims no ownership of the original recordings.
 
 - [JustSwarmIt and KeepSwarming](https://www.youtube.com/shorts/Z4U6uRPR6Hk) come from the same prompt.
 - [WeHaveAProblem](https://www.youtube.com/watch?v=6PB11HC_pzA&t=1272s) and [JustSendIt](https://www.youtube.com/watch?v=xn62VNS-IsM&t=881s) come from separate coding sessions.
