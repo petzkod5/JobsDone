@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.9.0](https://github.com/petzkod5/JobsDone/compare/v1.8.0...v1.9.0) (2026-12-16)
+
+
+### Features
+
+* add XQC and XQC Explicit notification sound packs ([#39](https://github.com/petzkod5/JobsDone/issues/39)) ([0932c40](https://github.com/petzkod5/JobsDone/commit/0932c4069d8262a44016932e538e721e4c6ce35a))
+
+
+### Bug Fixes
+
+* refresh alert descriptions with the selected sound pack ([#37](https://github.com/petzkod5/JobsDone/issues/37)) ([b66e8d0](https://github.com/petzkod5/JobsDone/commit/b66e8d04de271a71df52d6729589d4d31dc057dd))
+
 ## [1.8.0](https://github.com/petzkod5/JobsDone/compare/v1.7.0...v1.8.0) (2026-12-10)
 
 
