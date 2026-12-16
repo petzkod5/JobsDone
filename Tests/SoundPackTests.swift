@@ -129,9 +129,9 @@ struct SoundPackTests {
         #expect(pack.id == "xqc")
         #expect(pack.name == "XQC")
         let expected: [NotificationEvent: String] = [
-            .opened: "JustSwarmIt.wav", .merged: "WeFeelAura.wav", .reviewRequested: "ThatsYourJob.wav",
-            .committed: "SlopPrompts.wav", .commented: "SayBoop.wav", .issueOpened: "Hallucinate.wav",
-            .mergeReady: "UseAI.wav", .ciFailed: "FireYourself.wav", .changesRequested: "NoNotYou.wav"]
+            .opened: "JustSwarmIt.wav", .merged: "ItWorks.wav", .reviewRequested: "ThatsYourJob.wav",
+            .committed: "KeepSwarming.wav", .commented: "StillYapping.wav", .issueOpened: "WeHaveAProblem.wav",
+            .mergeReady: "JustSendIt.wav", .ciFailed: "FireYourself.wav", .changesRequested: "BetterBeFixed.wav"]
         #expect(Set(expected.keys) == Set(NotificationEvent.allCases))
         for (event, name) in expected {
             #expect(pack.fileURL(for: event).path.hasSuffix("/SoundPacks/xqc/" + name))

@@ -65,7 +65,8 @@ The clips in `Resources/SoundPacks/osrs/` are *Old School RuneScape* sound effec
 
 ## XQC
 
-The ten clips in `Resources/SoundPacks/xqc/` are excerpts of xQc speaking on stream. They were trimmed, volume-matched, faded at the edges, and exported as 48 kHz mono, 16-bit PCM WAV files. `UseAI.wav` was sped up by 18.4% with pitch preserved. The project claims no ownership of the original recordings.
+The ten clips in `Resources/SoundPacks/xqc/` come from xQc’s AI coding streams. Each excerpt keeps its original speed, with matched volume and short fades at both ends. The files are 48 kHz mono, 16-bit PCM WAVs. The project claims no ownership of the original recordings.
 
-- [Stream highlights](https://www.youtube.com/watch?v=uhTWiVkNMpY) contain [GarbageEnjoyer and UseAI](https://www.youtube.com/watch?v=uhTWiVkNMpY&t=5s), [WeFeelAura](https://www.youtube.com/watch?v=uhTWiVkNMpY&t=358s), [ThatsYourJob and SlopPrompts](https://www.youtube.com/watch?v=uhTWiVkNMpY&t=540s), [FireYourself and NoNotYou](https://www.youtube.com/watch?v=uhTWiVkNMpY&t=581s), and [SayBoop](https://www.youtube.com/watch?v=uhTWiVkNMpY&t=799s).
-- [Hallucinate](https://www.youtube.com/watch?v=70QWf607Aig&t=33s) and [JustSwarmIt](https://www.youtube.com/shorts/Z4U6uRPR6Hk) come from separate clips.
+- [JustSwarmIt and KeepSwarming](https://www.youtube.com/shorts/Z4U6uRPR6Hk) come from the same prompt.
+- [WeHaveAProblem](https://www.youtube.com/watch?v=6PB11HC_pzA&t=1272s) and [JustSendIt](https://www.youtube.com/watch?v=xn62VNS-IsM&t=881s) come from separate coding sessions.
+- The [stream highlights](https://www.youtube.com/watch?v=uhTWiVkNMpY) include [GarbageEnjoyer](https://www.youtube.com/watch?v=uhTWiVkNMpY&t=5s), [ThatsYourJob](https://www.youtube.com/watch?v=uhTWiVkNMpY&t=540s), [FireYourself](https://www.youtube.com/watch?v=uhTWiVkNMpY&t=581s), [StillYapping](https://www.youtube.com/watch?v=uhTWiVkNMpY&t=739s), [BetterBeFixed](https://www.youtube.com/watch?v=uhTWiVkNMpY&t=746s), and [ItWorks](https://www.youtube.com/watch?v=uhTWiVkNMpY&t=895s).

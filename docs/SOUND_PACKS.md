@@ -34,14 +34,14 @@ The XQC pack (`xqc`) includes ten quotes under 1.5 seconds each. Nine play for a
 | Event | XQC cue |
 | --- | --- |
 | PR opened | Just swarm it |
-| PR ready to merge | Don’t use your brain, use AI |
+| PR ready to merge | Whatever, just send it |
 | CI failed | Fire yourself |
 | Your review requested | That’s your job |
-| Changes requested | No, not you! |
-| PR merged | We feel aura |
-| Other-author commit | Slop prompts |
-| Issue opened | I want you to hallucinate |
-| Comment by another author | Say boop |
+| Changes requested | This better be fixed |
+| PR merged | Okay, it works. Let’s go! |
+| Other-author commit | Keep swarming it |
+| Issue opened | We have a problem! |
+| Comment by another author | You’re still yapping |
 
 The mapping supplies defaults in code; per-event sound selection in Settings
 is future work. The Settings

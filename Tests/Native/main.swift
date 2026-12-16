@@ -106,11 +106,11 @@ MainActor.assumeIsolated {
         pack.selectItem(withTitle: "XQC")
         app.sendAction(pack.action!, to: pack.target, from: pack)
         require(delegate.preferences.soundPack.id == "xqc", "XQC selection persists")
-        checkEventDetails([.opened: "Just swarm it", .merged: "We feel aura", .reviewRequested: "That’s your job",
-            .mergeReady: "Don’t use your brain, use AI", .committed: "Slop prompts", .commented: "Say boop",
-            .issueOpened: "I want you to hallucinate", .ciFailed: "Fire yourself", .changesRequested: "No, not you!"])
+        checkEventDetails([.opened: "Just swarm it", .merged: "Okay, it works. Let’s go!", .reviewRequested: "That’s your job",
+            .mergeReady: "Whatever, just send it", .committed: "Keep swarming it", .commented: "You’re still yapping",
+            .issueOpened: "We have a problem!", .ciFailed: "Fire yourself", .changesRequested: "This better be fixed"])
         let xqcPreview = delegate.menu.items.first { $0.title == "Test Notifications" }?.submenu
-        require(xqcPreview?.items.contains { $0.title == "Merged PR — “We feel aura”" } == true, "merged PR preview names XQC cue")
+        require(xqcPreview?.items.contains { $0.title == "Merged PR — “Okay, it works. Let’s go!”" } == true, "merged PR preview names XQC cue")
         pack.selectItem(withTitle: "Peon")
         app.sendAction(pack.action!, to: pack.target, from: pack)
         checkEventDetails(peonCues)

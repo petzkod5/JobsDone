@@ -100,15 +100,15 @@ struct SoundPackRegistry {
         let xqc = SoundPack(id: "xqc", name: "XQC", directory: Bundle.main.bundleURL
             .appendingPathComponent("Contents/Resources/SoundPacks/xqc", isDirectory: true),
             soundLabels: ["JustSwarmIt.wav": "“Just swarm it”", "ThatsYourJob.wav": "“That’s your job”",
-                          "SlopPrompts.wav": "“Slop prompts”", "SayBoop.wav": "“Say boop”",
-                          "NoNotYou.wav": "“No, not you!”", "FireYourself.wav": "“Fire yourself”",
-                          "UseAI.wav": "“Don’t use your brain, use AI”", "WeFeelAura.wav": "“We feel aura”",
-                          "Hallucinate.wav": "“I want you to hallucinate”", "GarbageEnjoyer.wav": "“I’m a garbage enjoyer”"],
+                          "KeepSwarming.wav": "“Keep swarming it”", "StillYapping.wav": "“You’re still yapping”",
+                          "BetterBeFixed.wav": "“This better be fixed”", "FireYourself.wav": "“Fire yourself”",
+                          "JustSendIt.wav": "“Whatever, just send it”", "ItWorks.wav": "“Okay, it works. Let’s go!”",
+                          "WeHaveAProblem.wav": "“We have a problem!”", "GarbageEnjoyer.wav": "“I’m a garbage enjoyer”"],
             eventSounds: [.opened: "JustSwarmIt.wav", .reviewRequested: "ThatsYourJob.wav",
-                          .committed: "SlopPrompts.wav", .commented: "SayBoop.wav",
-                          .changesRequested: "NoNotYou.wav", .ciFailed: "FireYourself.wav",
-                          .mergeReady: "UseAI.wav", .merged: "WeFeelAura.wav",
-                          .issueOpened: "Hallucinate.wav"])
+                          .committed: "KeepSwarming.wav", .commented: "StillYapping.wav",
+                          .changesRequested: "BetterBeFixed.wav", .ciFailed: "FireYourself.wav",
+                          .mergeReady: "JustSendIt.wav", .merged: "ItWorks.wav",
+                          .issueOpened: "WeHaveAProblem.wav"])
         return SoundPackRegistry(packs: [peon, stronghold, osrs, xqc], defaultID: peon.id)
     }()
 }
